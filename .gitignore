@@ -17,3 +17,8 @@ server.log
 
 # Netlify
 .netlify/
+
+# Vercel
+.vercel/
+.vercel
+.env*
