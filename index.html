@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>StrandIO — Client data to WMS-ready files</title>
+<meta name="description" content="StrandIO turns whatever a client emails you into a clean file that imports straight into your WMS. No reformatting, no rekeying, no integration project.">
+
+<!-- TODO: confirm final domain before launch (see gap checklist: domain purchase is an open task). -->
+<link rel="canonical" href="https://strandio.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://strandio.io/">
+<meta property="og:title" content="StrandIO — The translation layer between client data and your WMS">
+<meta property="og:description" content="StrandIO turns whatever a client emails you into a clean file that imports straight into your WMS. No reformatting, no rekeying, no integration project.">
+<!-- TODO: replace with a real 1200x630 OG image. assets/og-image.png does not exist yet. -->
+<meta property="og:image" content="https://strandio.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Set before first paint so scroll-reveal never flashes, and so a JS-less
+     visitor gets the fully-rendered page instead of blank sections. -->
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!--
+  LOGO SOURCE OF TRUTH — defined once here as an SVG <symbol>, referenced by <use>
+  in the nav and the footer. To swap in the final mark, replace the contents of
+  #strandio-mark below and nothing else.
+-->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="strandio-mark" viewBox="0 0 40 28">
+    <!-- three converging strands: gold, coral, ivory -->
+    <path d="M2 3.5 C 13 3.5, 17 11, 28 14" fill="none" stroke="#D69A1E" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M2 14 C 13 14, 17 14, 28 14" fill="none" stroke="#D85A30" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M2 24.5 C 13 24.5, 17 17, 28 14" fill="none" stroke="#F5F0E8" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="32.5" cy="14" r="4" fill="#D85A30"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav" data-nav>
+  <div class="nav__inner container">
+    <a class="logo" href="#top" aria-label="StrandIO, back to top">
+      <svg class="logo__mark" viewBox="0 0 40 28" role="img" aria-label="StrandIO mark: three strands converging into one point"><use href="#strandio-mark"/></svg>
+      <span class="logo__word"><span class="logo__word-a">Strand</span><span class="logo__word-b">IO</span></span>
+    </a>
+
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#who-its-for">Who it's for</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--primary btn--sm" href="#contact">Get in touch</a>
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile" data-nav-toggle>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav__mobile" id="nav-mobile" aria-label="Mobile" hidden>
+    <a href="#how-it-works">How it works</a>
+    <a href="#who-its-for">Who it's for</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <h1 class="hero__title reveal">The translation layer between client data and your WMS.</h1>
+      <p class="hero__sub reveal">StrandIO turns whatever a client emails you — CSV, Excel, PDF, JSON — into a clean file that imports straight into your WMS. No reformatting, no rekeying, no integration project.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="#contact">Get in touch</a>
+        <p class="hero__micro">No integration required — just forward an email.</p>
+      </div>
+      <div class="hero__visual reveal">
+        <span>Product preview coming soon.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDIBILITY STRIP ============ -->
+  <section class="credibility">
+    <div class="container">
+      <p class="credibility__line reveal">Built from direct conversations with 15+ Atlanta-area 3PLs and warehouse operators.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM / BEFORE-AFTER ============ -->
+  <section class="section section--raised problem">
+    <div class="container">
+      <h2 class="section__title reveal">Your Tuesday morning, right now… or with StrandIO.</h2>
+      <div class="problem__cols">
+        <div class="problem__col problem__col--before reveal">
+          <h3 class="problem__label">The current reality</h3>
+          <ol class="problem__list">
+            <li>A client emails a file — could be a CSV, an Excel sheet, a PDF, or just text typed into the email body. No two clients send it the same way.</li>
+            <li>A rep opens it and manually figures out what maps to what in your WMS.</li>
+            <li>They reformat it, or hand-key it in line by line.</li>
+            <li>The next client's file looks nothing like the last one — start over.</li>
+            <li>Different staff handle the same task differently. There's no single defined procedure.</li>
+            <li>Most of the time it's fine. Tedious, but fine.</li>
+            <li>Then once or twice a month, something gets mapped wrong — wrong location, wrong quantity, wrong client.</li>
+            <li>That one mistake costs real money: a fulfillment failure, a client penalty, sometimes tens of thousands of dollars in a single event.</li>
+          </ol>
+        </div>
+        <div class="problem__col problem__col--after reveal">
+          <h3 class="problem__label">With StrandIO</h3>
+          <ol class="problem__list">
+            <li>Forward the client's email to StrandIO — however they sent it.</li>
+            <li>StrandIO maps it to your WMS's schema automatically.</li>
+            <li>Anything it isn't confident about gets flagged for a 10-second approve or reject.</li>
+            <li>Download the clean file and import it the way you already do.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <h2 class="section__title reveal">How it works</h2>
+      <p class="section__sub reveal">No IT project. No new software to learn. Just forward the email you'd already forward internally anyway.</p>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__num">1</span>
+          <h3 class="step__title">Forward the email.</h3>
+          <p class="step__body">A client sends a file. A rep forwards it to StrandIO's inbox. No new software, no IT project, no setup beyond that.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">2</span>
+          <h3 class="step__title">Automatic mapping.</h3>
+          <p class="step__body">StrandIO reads the incoming format and matches it against your WMS's target schema.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">3</span>
+          <h3 class="step__title">Quick human check.</h3>
+          <p class="step__body">Confident matches move through automatically. Anything uncertain is flagged for a fast approve or reject — nothing reaches your file without either high confidence or a person's sign-off.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">4</span>
+          <h3 class="step__title">Import as usual.</h3>
+          <p class="step__body">Download the clean, WMS-ready file and import it exactly the way you already do today.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE BLOCKS ============ -->
+  <section class="section" id="who-its-for">
+    <div class="container">
+      <h2 class="section__title reveal">Built for how 3PLs actually run.</h2>
+
+      <div class="feature reveal">
+        <div class="feature__copy">
+          <h3 class="feature__title">Nothing ships without a sign-off.</h3>
+          <p class="feature__body">Confident mappings move automatically. Anything StrandIO isn't sure about stops and waits for a person to approve or reject it. If something ever does go wrong, there's a visible, attributable decision — never a silent system failure.</p>
+        </div>
+        <div class="feature__visual">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Diagram: incoming records split into a high-confidence path that is applied automatically and an uncertain path that goes to human review, then both converge into one output file">
+            <defs>
+              <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0 0 L7 3.5 L0 7 z" fill="#D69A1E"/>
+              </marker>
+            </defs>
+            <rect x="6" y="80" width="74" height="40" rx="8" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
+            <text x="43" y="105" text-anchor="middle" fill="#F5F0E8" font-size="12" font-weight="500">Incoming</text>
+
+            <path d="M82 94 C 110 94, 110 52, 138 52" fill="none" stroke="#D69A1E" stroke-width="1.5" marker-end="url(#ar)"/>
+            <path d="M82 106 C 110 106, 110 148, 138 148" fill="none" stroke="#D69A1E" stroke-width="1.5" marker-end="url(#ar)"/>
+
+            <rect x="148" y="32" width="96" height="40" rx="8" fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.5"/>
+            <text x="196" y="50" text-anchor="middle" fill="#F5F0E8" font-size="11" font-weight="500">High confidence</text>
+            <text x="196" y="64" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Auto</text>
+
+            <rect x="148" y="128" width="96" height="40" rx="8" fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.5"/>
+            <text x="196" y="146" text-anchor="middle" fill="#F5F0E8" font-size="11" font-weight="500">Uncertain</text>
+            <text x="196" y="160" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Human review</text>
+
+            <path d="M246 52 C 274 52, 274 94, 288 94" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
+            <path d="M246 148 C 274 148, 274 106, 288 106" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
+            <circle cx="288" cy="100" r="7" fill="#D69A1E"/>
+            <text x="288" y="126" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Output</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="feature feature--flip reveal">
+        <div class="feature__copy">
+          <h3 class="feature__title">Works with the WMS you already run.</h3>
+          <p class="feature__body">Outputs a clean file matching your WMS's own import format — built and proven on Extensiv, and designed the same way for any WMS that accepts CSV import. Handles CSV, Excel, PDF, and JSON coming in, no matter how each client formats it.</p>
+        </div>
+        <div class="feature__visual">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Diagram: CSV, Excel, PDF and JSON inputs converging into a single WMS-ready output file">
+            <defs>
+              <marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0 0 L7 3.5 L0 7 z" fill="#D69A1E"/>
+              </marker>
+            </defs>
+            <g fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.5">
+              <rect x="8" y="18" width="70" height="30" rx="6"/>
+              <rect x="8" y="66" width="70" height="30" rx="6"/>
+              <rect x="8" y="114" width="70" height="30" rx="6"/>
+              <rect x="8" y="162" width="70" height="30" rx="6"/>
+            </g>
+            <g fill="#F5F0E8" font-size="12" font-weight="500" text-anchor="middle">
+              <text x="43" y="37">CSV</text>
+              <text x="43" y="85">Excel</text>
+              <text x="43" y="133">PDF</text>
+              <text x="43" y="181">JSON</text>
+            </g>
+            <g fill="none" stroke="#D69A1E" stroke-width="1.5">
+              <path d="M84 33 C 130 33, 140 100, 176 100"/>
+              <path d="M84 81 C 130 81, 145 100, 176 100"/>
+              <path d="M84 129 C 130 129, 145 100, 176 100"/>
+              <path d="M84 177 C 130 177, 140 100, 176 100"/>
+            </g>
+            <rect x="212" y="66" width="72" height="68" rx="8" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
+            <path d="M226 88 H270 M226 100 H270 M226 112 H258" stroke="rgba(245,240,232,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M180 100 H206" stroke="#D69A1E" stroke-width="1.5" marker-end="url(#ar2)"/>
+            <text x="248" y="152" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">WMS-ready file</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="feature-minor reveal">
+        <h3 class="feature-minor__title">A consolidated view, when you want one.</h3>
+        <p class="feature-minor__body">StrandIO also includes a lightweight reporting view for teams who want to see their client data in one place over time. It's there if you need it — the core product is the mapping and review workflow above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST / DATA HANDLING ============ -->
+  <section class="section section--raised trust">
+    <div class="container">
+      <h2 class="section__title reveal">How your data is handled.</h2>
+      <div class="trust__body reveal">
+        <p class="trust__lead">Every client's data is tagged and kept logically separated from the moment it's received. StrandIO only processes what a client sends you — it's never shared across clients, and it's never used for anything beyond producing your mapped file.</p>
+        <ul class="trust__points">
+          <li>Your data stays tied to your account. No cross-client mixing.</li>
+          <li>Files are used only to generate your mapped output — nothing else.</li>
+          <li>We're a small team building this directly with 3PLs like yours — ask us anything about how it works.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <h2 class="section__title reveal">Tell us about your operation.</h2>
+      <p class="section__sub reveal">A quick note on how your data comes in today, and we'll follow up.</p>
+
+      <div class="contact__wrap reveal">
+        <!--
+          PLACEHOLDER: replace YOUR_FORMSPREE_ENDPOINT_HERE with the real Formspree form ID.
+          Both deep@strandio.io and mohit@strandio.io get added as recipients in the
+          Formspree dashboard on that one form — no second action/endpoint needed here.
+        -->
+        <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT_HERE" method="POST" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" name="name" required autocomplete="name" aria-describedby="e-name">
+            <p class="field__error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" required autocomplete="email" aria-describedby="e-email">
+            <p class="field__error" id="e-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input type="text" id="f-company" name="company" required autocomplete="organization" aria-describedby="e-company">
+            <p class="field__error" id="e-company" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" required placeholder="What does client data intake look like for you today?" aria-describedby="e-message"></textarea>
+            <p class="field__error" id="e-message" hidden></p>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit" data-submit>Send</button>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <p class="form__success" id="form-success" role="status" tabindex="-1" hidden>Thanks — we'll be in touch soon.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="logo logo--sm" href="#top" aria-label="StrandIO, back to top">
+        <svg class="logo__mark" viewBox="0 0 40 28" role="img" aria-label="StrandIO mark"><use href="#strandio-mark"/></svg>
+        <span class="logo__word"><span class="logo__word-a">Strand</span><span class="logo__word-b">IO</span></span>
+      </a>
+      <p class="footer__desc">Schema mapping for 3PLs.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#contact">Contact</a>
+      <!-- TODO: privacy.html is a placeholder page. Replace with real policy copy before launch. -->
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="footer__legal">© 2026 StrandIO Inc.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
