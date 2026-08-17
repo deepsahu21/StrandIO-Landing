@@ -136,7 +136,7 @@
         successEl.focus();
       })
       .catch(function () {
-        formError.textContent = 'Something went wrong sending that. Email us directly and we’ll pick it up.';
+        formError.textContent = 'Something went wrong sending that. Email us at deep@strandio.io and we’ll pick it up.';
         formError.hidden = false;
       })
       .finally(function () {

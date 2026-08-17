@@ -382,6 +382,11 @@ body {
 /* ---------- Footer ---------- */
 .footer { background: var(--color-bg); border-top: 1px solid var(--color-border); padding-block: var(--s-8); }
 .footer__inner { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.footer__email { margin-top: var(--s-2); font-size: 15px; }
+.footer__email a { color: var(--color-text-muted); text-decoration: none; }
+.footer__email a:hover { color: var(--color-accent-primary); }
+.form__note { font-size: 13px; line-height: 1.5; color: var(--color-text-faint); text-align: center; }
+.form__note a { color: var(--color-text-muted); }
 .footer__desc { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); margin-top: var(--s-3); }
 .footer__links { display: flex; gap: var(--s-5); flex-wrap: wrap; }
 .footer__links a {
@@ -479,5 +484,21 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   }
 }
 
-/* Privacy page: the one-off spacing that used to be inline style attributes. */
-.privacy__back { margin-top: var(--s-7); }
+/* ---------- Policy pages ---------- */
+.policy { max-width: 68ch; }
+.policy__meta { margin-top: var(--s-3); font-size: 14px; color: var(--color-text-faint); }
+.policy__lead { margin-top: var(--s-5); font-size: 19px; line-height: 1.6; color: var(--color-text-muted); }
+.policy h2 {
+  margin-top: var(--s-7); margin-bottom: var(--s-3);
+  font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em;
+}
+.policy p { margin-top: var(--s-4); color: var(--color-text-muted); }
+.policy ul { margin-top: var(--s-4); display: grid; gap: var(--s-3); }
+.policy li { padding-left: var(--s-5); position: relative; color: var(--color-text-muted); }
+.policy li::before {
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-secondary);
+}
+.policy strong { color: var(--color-text); font-weight: 600; }
+.policy a:not(.btn) { color: var(--color-accent-primary); }
+.privacy__back { margin-top: var(--s-8); }
