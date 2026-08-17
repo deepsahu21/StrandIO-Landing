@@ -15,6 +15,7 @@
   --color-accent-primary: #D85A30;                 /* Mars Coral */
   --color-accent-secondary: #D69A1E;               /* Jupiter Gold */
   --color-border: rgba(245, 240, 232, 0.10);
+  --color-field-border: rgba(245, 240, 232, 0.32);  /* 3.06:1 — form fields only, per WCAG 1.4.11 */
 
   /* Derived shades — no new hues, just lighter/darker steps of the tokens above */
   --color-accent-primary-hover: #E56B40;
@@ -360,7 +361,10 @@ body {
   width: 100%; min-height: 48px;
   padding: var(--s-3) var(--s-4);
   background: rgba(245, 240, 232, 0.04);
-  border: 1px solid var(--color-border);
+  /* Not --color-border (0.10 = 1.23:1). Form fields are UI components, so their
+     boundary must clear WCAG 1.4.11 non-text contrast at 3:1; 0.32 gives 3.06:1.
+     --color-border stays 0.10 for decorative rules, where 1.4.11 does not apply. */
+  border: 1px solid var(--color-field-border);
   border-radius: 10px;
   color: var(--color-text);
   font-size: 16px; line-height: 1.5;
@@ -368,7 +372,7 @@ body {
 }
 .field textarea { resize: vertical; min-height: 120px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--color-text-faint); }
-.field input:hover, .field textarea:hover { border-color: rgba(245, 240, 232, 0.28); }
+.field input:hover, .field textarea:hover { border-color: rgba(245, 240, 232, 0.45); }
 .field input:focus, .field textarea:focus { border-color: var(--color-accent-primary); background: rgba(245, 240, 232, 0.06); }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--color-accent-primary); }
 .field__error, .form__error { font-size: 13px; line-height: 1.4; color: var(--color-accent-secondary); }
@@ -474,3 +478,6 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Privacy page: the one-off spacing that used to be inline style attributes. */
+.privacy__back { margin-top: var(--s-7); }

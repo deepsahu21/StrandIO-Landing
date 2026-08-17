@@ -1,0 +1,13 @@
+# Internal docs — the whole repo root is the static output for this project,
+# so anything left here is publicly fetchable at https://strandio.io/<path>.
+CLAUDE.md
+**/README.md
+
+# Unreferenced screenshot containing an "Overall Accuracy 100%" tile — an
+# accuracy claim CLAUDE.md forbids. Kept in git for later, never served.
+assets/screenshots/overview.png
+
+# Local tooling / editor cruft that would otherwise ship
+.vscode/
+.idea/
+.DS_Store
