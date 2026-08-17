@@ -198,10 +198,24 @@ body {
   background: var(--color-bg-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   color: var(--color-text-faint);
   font-size: 15px;
 }
+/* Once the real screenshot loads, let it set its own height instead of the
+   16:9 placeholder ratio, so nothing gets cropped. */
+.hero__visual.has-image { aspect-ratio: auto; display: block; }
+.hero-screenshot {
+  display: block;
+  width: 100%; height: auto;
+  object-fit: cover;
+}
+
+/* Screenshot fallbacks — shown only when the PNG is missing, so the page
+   never renders a broken-image icon. See assets/screenshots/. */
+.visual-fallback { display: none; }
+.hero__visual.is-missing .visual-fallback { display: block; }
 
 /* ---------- Credibility strip ---------- */
 .credibility { padding-block: var(--s-8); }
@@ -286,6 +300,25 @@ body {
   padding: var(--s-4);
 }
 .feature__visual svg text { font-family: inherit; }
+.feature-screenshot {
+  display: block;
+  width: 100%; height: auto;
+  object-fit: cover;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.feature__visual.is-missing .visual-fallback {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: var(--s-4);
+  text-align: center;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-faint);
+  font-size: 14px;
+}
 
 .feature-minor {
   margin-top: var(--s-9);

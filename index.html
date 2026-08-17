@@ -91,7 +91,14 @@
         <p class="hero__micro">No integration required — just forward an email.</p>
       </div>
       <div class="hero__visual reveal">
-        <span>Product preview coming soon.</span>
+        <img
+          src="assets/screenshots/mapping-dashboard.png"
+          alt="StrandIO mapping dashboard showing client data mapped to WMS-ready columns with confidence scores and approval status"
+          class="hero-screenshot"
+          onload="this.closest('.hero__visual').classList.add('has-image')"
+          onerror="this.closest('.hero__visual').classList.add('is-missing'); this.remove()"
+        />
+        <span class="visual-fallback">Product preview coming soon.</span>
       </div>
     </div>
   </section>
@@ -176,31 +183,14 @@
           <p class="feature__body">Confident mappings move automatically. Anything StrandIO isn't sure about stops and waits for a person to approve or reject it. If something ever does go wrong, there's a visible, attributable decision — never a silent system failure.</p>
         </div>
         <div class="feature__visual">
-          <svg viewBox="0 0 320 200" role="img" aria-label="Diagram: incoming records split into a high-confidence path that is applied automatically and an uncertain path that goes to human review, then both converge into one output file">
-            <defs>
-              <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                <path d="M0 0 L7 3.5 L0 7 z" fill="#D69A1E"/>
-              </marker>
-            </defs>
-            <rect x="6" y="80" width="74" height="40" rx="8" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
-            <text x="43" y="105" text-anchor="middle" fill="#F5F0E8" font-size="12" font-weight="500">Incoming</text>
-
-            <path d="M82 94 C 110 94, 110 52, 138 52" fill="none" stroke="#D69A1E" stroke-width="1.5" marker-end="url(#ar)"/>
-            <path d="M82 106 C 110 106, 110 148, 138 148" fill="none" stroke="#D69A1E" stroke-width="1.5" marker-end="url(#ar)"/>
-
-            <rect x="148" y="32" width="96" height="40" rx="8" fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.5"/>
-            <text x="196" y="50" text-anchor="middle" fill="#F5F0E8" font-size="11" font-weight="500">High confidence</text>
-            <text x="196" y="64" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Auto</text>
-
-            <rect x="148" y="128" width="96" height="40" rx="8" fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.5"/>
-            <text x="196" y="146" text-anchor="middle" fill="#F5F0E8" font-size="11" font-weight="500">Uncertain</text>
-            <text x="196" y="160" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Human review</text>
-
-            <path d="M246 52 C 274 52, 274 94, 288 94" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
-            <path d="M246 148 C 274 148, 274 106, 288 106" fill="none" stroke="#D69A1E" stroke-width="1.5"/>
-            <circle cx="288" cy="100" r="7" fill="#D69A1E"/>
-            <text x="288" y="126" text-anchor="middle" fill="rgba(245,240,232,0.65)" font-size="10">Output</text>
-          </svg>
+          <img
+            src="assets/screenshots/mapping-dashboard.png"
+            alt="StrandIO mapping dashboard showing column mappings with confidence scores and approval status"
+            class="feature-screenshot"
+            onload="this.closest('.feature__visual').classList.add('has-image')"
+            onerror="this.closest('.feature__visual').classList.add('is-missing'); this.remove()"
+          />
+          <span class="visual-fallback">Product preview coming soon.</span>
         </div>
       </div>
 
